@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>แบบสอบถามสำคัญมาก</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+.card{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+    width:90%;
+    max-width:500px;
+}
+
+h1{
+    margin-bottom:15px;
+}
+
+p{
+    color:#666;
+    margin-bottom:25px;
+}
+
+button{
+    border:none;
+    padding:15px 35px;
+    font-size:18px;
+    border-radius:12px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+#yesBtn{
+    background:#4CAF50;
+    color:white;
+}
+
+#yesBtn:hover{
+    transform:scale(1.08);
+}
+
+#noBtn{
+    background:#ff4444;
+    color:white;
+    position:fixed;
+}
+
+.result{
+    display:none;
+    margin-top:20px;
+    font-size:22px;
+    font-weight:bold;
+    color:#4CAF50;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h1>🤔 คุณเป็นเกย์หรือไม่?</h1>
+    <p>โปรดตอบตามความเป็นจริง</p>
+
+    <button id="yesBtn">ใช่</button>
+    <button id="noBtn">ไม่</button>
+
+    <div id="result" class="result">
+        🌈 คุณเป็นเกย์ตัวจริง 🌈
+    </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const result = document.getElementById("result");
+
+function moveButton(){
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 60);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    noBtn.textContent = [
+        "ไม่",
+        "กดไม่ได้ 😆",
+        "พลาดแล้ว 😂",
+        "เร็วไปนะ",
+        "จับให้ได้สิ",
+        "อีกนิดเดียว 🤣"
+    ][Math.floor(Math.random()*6)];
+}
+
+for(let i=0;i<5;i++) moveButton();
+
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("touchstart", e=>{
+    e.preventDefault();
+    moveButton();
+});
+
+yesBtn.addEventListener("click", ()=>{
+    document.querySelector(".card").innerHTML = `
+        <h1>🎉 ผลการตรวจสอบ 🎉</h1>
+        <h2 style="color:#4CAF50;margin-top:20px;">
+            🌈 คุณเป็นเกย์ตัวจริง 🌈
+        </h2>
+        <p style="margin-top:20px;">
+            ขอบคุณที่ตอบแบบสอบถาม
+        </p>
+    `;
+});
+
+// หนีทุก 1 วินาที
+setInterval(()=>{
+    moveButton();
+},1000);
+</script>
+
+</body>
+</html>
